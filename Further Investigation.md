@@ -1,45 +1,31 @@
 # Further Investigation
 
-Only unresolved work belongs on this page.
-
-## Full face-screen palette
-
-Trace the complete palette state used when identi-kit portraits are displayed, particularly palette indexes 5–13. The eight dynamic colour sets for indexes 1–4 are already resolved and should not be re-investigated.
+Only genuinely unresolved reverse-engineering items are kept on this page.
 
 ## Special headgear control states
 
-The secondary control word uses bits 1–2 to distinguish three special headgear records.
+The secondary control word uses bits 1–2 for the special headgear path.
 
-State `6` clearly selects the third special record before skipping the normal hair/upper-face draw. States `2` and `4` skip the normal upper-head pieces and later execute additional handling based on the corresponding special record. The exact semantics of that later call still need runtime/static confirmation.
+The masked value 6 is understood well enough to identify the third special headgear record and its bypass of normal upper-head composition.
 
-Until resolved, the browser editor displays the decoded special bitmap as a useful preview but does not claim exact runtime equivalence for those two states.
+The exact visual/runtime semantics of masked values 2 and 4 still need to be traced.
+
+## Bank A hair variant 6
+
+Bank A hair slot 6 contains table WORD `$884C`.
+
+Using the normal signed-displacement interpretation does not resolve to a valid face bitmap record.
+
+The editor deliberately treats this as unresolved rather than substituting another known hair record.
+
+Further runtime or code tracing is needed to establish whether the slot is unreachable, intentionally special, corrupt in this executable, or interpreted through another path.
 
 ## Other Frontier executable revisions
 
-The current offsets are proven only for the supplied executable with SHA-256:
+The current layout is proven against the reference executable:
 
 `ec97dbb2424a3b66509fc742d3c7960be223c2c12c86d7aa17960e4f0577231c`
 
-Investigate whether other Amiga revisions retain identical face tables or require signature-based discovery.
+Other Amiga Frontier revisions may retain the same face and palette structures, but this has not yet been verified.
 
-## Editing pass
-
-Port/adapt the proven indexed-raster artist tools from the Indy Heat project:
-
-- pencil/freehand;
-- line;
-- rectangle / filled rectangle;
-- ellipse / filled ellipse;
-- curve;
-- free-form shape;
-- fill;
-- colour pick;
-- undo/revert.
-
-Keep the first implementation fixed-size and 4-bit indexed.
-
-## Modified executable export
-
-Once live editing exists, add direct executable export from a pristine source copy and verify changed ranges against the original record payloads.
-
-Only investigate WHDLoad replacement if direct in-place patching stops being sufficient.
+A future compatibility pass could identify stable signatures around the face tables, palette tables and rendering routine instead of relying only on the known file offsets.
